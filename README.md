@@ -21,6 +21,29 @@ anthracode
 
 </div>
 
+
+## V2 Public Beta
+
+AnthraCode V2 is a separate, desktop-first release track, based on OpenCode 2.3.2. The first Beta is version `2.3.2-anthra352`, for Windows x64 and Linux x64.
+
+After the V2 Beta is published, use the Beta channel for the CLI, terminal UI and embedded Web UI:
+
+```bash
+npm install -g @anthracode/cli@beta --include=optional
+anthracode --version
+```
+
+After the V2 installers are published, download them from [GitHub Releases](https://github.com/rafa57600/anthracode-ai/releases): Windows x64 NSIS, Linux x64 AppImage and DEB. Beta installers are unsigned; automatic updates are disabled. Node SEA, macOS and ARM64 are outside the first V2 Beta scope.
+
+V1 remains available separately as `anthracode-ai` on npm. Both versions use the `anthracode` command, so verify the version and installation path when switching. The V1 `latest` tag is not moved by the V2 Beta.
+
+---
+
+## V1 - Existing terminal release
+
+The opening installation example and badges above, and the installation instructions, demos, comparisons, platform support, project status and other documentation below, describe V1, not V2.
+
+
 ---
 
 ## Contents
