@@ -7,7 +7,7 @@
 - No published V2 macOS or ARM64 builds in this Beta.
 - Automatic updates disabled; manual installation only.
 - No separate SDK, plugin or Node SEA npm distribution in this Beta.
-- V1 and V2 use different npm packages with the same command. Upgrade and rollback across environments remain to be verified.
+- V1 and V2 use different npm packages with the same command. Upgrade, rollback and V1 data preservation were tested for global npm installs on Windows x64 (V1 `1.18.31-anthra349` to V2 `2.3.2-anthra352`). Linux, WSL, macOS and other package managers are not yet tested.
 - V2 has an independent profile; no automatic import of V1 sessions, credentials or Memory.
 - Windows CLI startup can fail with OpenTUI DLL error 126 under an unsuitable temporary directory. A [session-only workaround](troubleshooting.md#windows-opentui-dll-error-126) is available; automatic recovery is not included in this published Beta.
 - English documentation for V2 Beta. V1 documentation and demos remain separate.

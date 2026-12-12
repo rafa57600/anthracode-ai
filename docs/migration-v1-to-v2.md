@@ -57,4 +57,4 @@ anthracode --version
 
 Confirm the version and PATH before continuing. Restore data from your backup only if necessary. Do not delete V2 profile data as part of this package transition.
 
-This is the recommended explicit transition for npm installs. Full same-prefix V1-to-V2 and rollback testing across environments remains pending during Beta. Report unexpected collisions or data behavior.
+This is the recommended explicit transition for npm installs. Upgrade, rollback and V1 data preservation were tested for global npm installs on Windows x64 (V1 `1.18.31-anthra349` to V2 `2.3.2-anthra352`). Linux, WSL, macOS and other package managers are not yet tested. Report unexpected collisions or data behavior.

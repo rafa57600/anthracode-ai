@@ -42,7 +42,7 @@ npm install -g @anthracode/cli@beta --include=optional
 anthracode --version
 ```
 
-Check that the command reports the intended V2 version before starting work. V2 has a separate profile and does not automatically import V1 sessions, credentials or Memory. Desktop installation alone does not guarantee replacement of the global CLI. See [migration, PATH checks and rollback](docs/migration-v1-to-v2.md). Full upgrade/rollback validation across environments remains pending.
+Check that the command reports the intended V2 version before starting work. V2 has a separate profile and does not automatically import V1 sessions, credentials or Memory. Desktop installation alone does not guarantee replacement of the global CLI. See [migration, PATH checks and rollback](docs/migration-v1-to-v2.md). Upgrade, rollback and V1 data preservation were tested for global npm installs on Windows x64 (V1 `1.18.31-anthra349` to V2 `2.3.2-anthra352`). Linux, WSL, macOS and other package managers are not yet tested.
 
 ## Get started
 
