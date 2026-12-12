@@ -1,0 +1,14 @@
+# Public Beta scope
+
+[2.3.2-anthra352](https://github.com/rafa57600/anthracode-ai/releases/tag/v2.3.2-anthra352), December 11, 2026. Prerelease, not Stable.
+
+- CLI: Windows x64 and baseline; Linux x64, baseline, musl and baseline-musl packages. Package availability does not prove every host is compatible. Do not infer native Linux Desktop, musl or non-AVX2 coverage solely from publication.
+- Desktop: Windows x64 NSIS, Linux x64 AppImage and DEB. Installers are unsigned.
+- No published V2 macOS or ARM64 builds in this Beta.
+- Automatic updates disabled; manual installation only.
+- No separate SDK, plugin or Node SEA npm distribution in this Beta.
+- V1 and V2 use different npm packages with the same command. Upgrade and rollback across environments remain to be verified.
+- V2 has an independent profile; no automatic import of V1 sessions, credentials or Memory.
+- English documentation for V2 Beta. V1 documentation and demos remain separate.
+
+Report reproducible issues; lack of reports is not proof of stability.
