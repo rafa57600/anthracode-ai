@@ -9,6 +9,7 @@
 - No separate SDK, plugin or Node SEA npm distribution in this Beta.
 - V1 and V2 use different npm packages with the same command. Upgrade and rollback across environments remain to be verified.
 - V2 has an independent profile; no automatic import of V1 sessions, credentials or Memory.
+- Windows CLI startup can fail with OpenTUI DLL error 126 under an unsuitable temporary directory. A [session-only workaround](troubleshooting.md#windows-opentui-dll-error-126) is available; automatic recovery is not included in this published Beta.
 - English documentation for V2 Beta. V1 documentation and demos remain separate.
 
 Report reproducible issues; lack of reports is not proof of stability.

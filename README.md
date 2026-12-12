@@ -30,6 +30,8 @@ anthracode
 
 The expected version for this release is `2.3.2-anthra352`. Optional dependencies select the platform binary.
 
+If the Windows CLI reports OpenTUI DLL error 126 at startup, see the [temporary-directory workaround](docs/troubleshooting.md#windows-opentui-dll-error-126). Reinstalling V1 or V2 is not required for this workaround.
+
 ## Upgrade from V1 to V2
 
 V1 (`anthracode-ai`) and V2 (`@anthracode/cli`) use the same `anthracode` command. Close running sessions, record your V1 version and back up your data. If V1 was installed globally with npm, use that same npm installation/prefix. Run these commands separately and stop on failure:
