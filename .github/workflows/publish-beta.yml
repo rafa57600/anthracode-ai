@@ -1,4 +1,6 @@
 # Publishes already built and verified Beta files. Nothing is built here.
+# Input: a DRAFT release v<version> on anthracode-releases whose assets are the 7 npm .tgz packages,
+# the Desktop installers, and SHA256SUMS listing every other asset. A release without them is refused.
 name: Publish Beta
 
 on:
@@ -28,7 +30,6 @@ jobs:
     env:
       VERSION: ${{ inputs.version }}
       SUMS_SHA256: ${{ inputs.sums_sha256 }}
-      GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
       RELEASES: rafa57600/anthracode-releases
       NPM_CONFIG_PROVENANCE: "false"
     steps:
@@ -39,6 +40,8 @@ jobs:
       - run: npm install -g npm@11.21.0
 
       - name: Download and verify the accepted files
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
         run: |
           set -euo pipefail
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+-anthra[0-9]+$ ]]
@@ -49,24 +52,54 @@ jobs:
           # every downloaded file must be listed
           test "$(ls | grep -vx SHA256SUMS | wc -l)" -eq "$(wc -l < SHA256SUMS)"
 
+      - name: Check all seven packages before publishing any
+        run: |
+          set -euo pipefail
+          cd files
+          : > ../to-publish
+          for suffix in -windows-x64 -windows-x64-baseline -linux-x64 -linux-x64-baseline -linux-x64-musl -linux-x64-baseline-musl ""; do
+            name="@anthracode/cli$suffix"
+            file="anthracode-cli$suffix-$VERSION.tgz"
+            test -f "$file" || { echo "::error::missing release asset $file"; exit 1; }
+            packed="$(tar -xzOf "$file" package/package.json | node -p 'const p=JSON.parse(require("fs").readFileSync(0,"utf8"));p.name+"@"+p.version')"
+            test "$packed" = "$name@$VERSION" || { echo "::error::$file contains $packed"; exit 1; }
+            local_integrity="sha512-$(openssl dgst -sha512 -binary "$file" | base64 -w0)"
+            if remote="$(npm view "$name@$VERSION" dist.integrity --prefer-online 2>../err.log)" && [ -n "$remote" ]; then
+              test "$remote" = "$local_integrity" || { echo "::error::$name@$VERSION exists with different bytes"; exit 1; }
+              echo "already published: $name@$VERSION"
+              continue
+            fi
+            # npm answers an unpublished version with E404 or with empty output
+            if [ -s ../err.log ] && ! grep -q E404 ../err.log; then cat ../err.log; exit 1; fi
+            echo "$file" >> ../to-publish
+          done
+
       - name: Publish platform packages, then the meta package
+        run: |
+          set -euo pipefail
+          cd files
+          while read -r file; do
+            npm publish "./$file" --access=public --tag=beta
+          done < ../to-publish
+
+      - name: Confirm all seven on the registry
         run: |
           set -euo pipefail
           cd files
           for suffix in -windows-x64 -windows-x64-baseline -linux-x64 -linux-x64-baseline -linux-x64-musl -linux-x64-baseline-musl ""; do
             name="@anthracode/cli$suffix"
-            file="anthracode-cli$suffix-$VERSION.tgz"
-            test -f "$file"
-            local_integrity="sha512-$(openssl dgst -sha512 -binary "$file" | base64 -w0)"
-            if remote="$(npm view "$name@$VERSION" dist.integrity 2>err.log)" && [ -n "$remote" ]; then
-              test "$remote" = "$local_integrity" || { echo "::error::$name@$VERSION exists with different bytes"; exit 1; }
-              echo "already published: $name@$VERSION"
-              continue
-            fi
-            grep -q E404 err.log || { cat err.log; exit 1; }
-            npm publish "./$file" --access=public --tag=beta
+            want="sha512-$(openssl dgst -sha512 -binary "anthracode-cli$suffix-$VERSION.tgz" | base64 -w0)"
+            for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+              integrity="$(npm view "$name@$VERSION" dist.integrity --prefer-online 2>/dev/null || true)"
+              beta="$(npm view "$name" dist-tags.beta --prefer-online 2>/dev/null || true)"
+              [ "$integrity" = "$want" ] && [ "$beta" = "$VERSION" ] && break
+              sleep 10
+            done
+            test "$integrity" = "$want" || { echo "::error::$name@$VERSION integrity not confirmed"; exit 1; }
+            test "$beta" = "$VERSION" || { echo "::error::$name beta=$beta"; exit 1; }
           done
-          rm -f err.log
 
       - name: Publish the Beta pre-release
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
         run: gh release edit "v$VERSION" -R "$RELEASES" --draft=false --prerelease
