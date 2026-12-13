@@ -78,6 +78,12 @@ jobs:
             test "$tag" = "$VERSION" || { echo "::error::@anthracode/cli$suffix latest=$tag"; exit 1; }
           done
 
+      # The Desktop updater reads the latest non-prerelease release of anthracode-releases, so this is what updates Stable users.
+      - name: Offer the release to the Desktop updater
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: gh release edit "v$VERSION" -R rafa57600/anthracode-releases --prerelease=false --latest
+
       - name: Publish the Stable release from the same files
         env:
           GH_TOKEN: ${{ github.token }}
