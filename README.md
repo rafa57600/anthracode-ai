@@ -2,7 +2,7 @@
 
 **A local-first AI coding agent for Desktop, Terminal and Web.**
 
-[Public Beta 2.5.1-anthra353](https://github.com/rafa57600/anthracode-releases/releases/tag/v2.5.1-anthra353) · [npm](https://www.npmjs.com/package/@anthracode/cli) · [Report an issue](https://github.com/rafa57600/anthracode-ai/issues)
+[Public Beta 2.5.1-anthra353](https://github.com/rafa57600/anthracode-ai/releases/tag/v2.5.1-anthra353) · [npm](https://www.npmjs.com/package/@anthracode/cli) · [Report an issue](https://github.com/rafa57600/anthracode-ai/issues)
 
 AnthraCode V2 is based on [OpenCode](https://github.com/anomalyco/opencode). It brings AI-assisted coding, project sessions, tools, permission controls and project Memory to Desktop, Terminal and the embedded Web UI.
 
@@ -12,11 +12,11 @@ V2 Public Beta 2.5.1-anthra353. **Windows x64 and Linux x64.** This is a prerele
 
 | Platform | Download |
 | --- | --- |
-| Windows x64 | [Windows installer](https://github.com/rafa57600/anthracode-releases/releases/download/v2.5.1-anthra353/anthracode-desktop-win-x64.exe) |
-| Linux x64 | [AppImage](https://github.com/rafa57600/anthracode-releases/releases/download/v2.5.1-anthra353/anthracode-desktop-linux-x86_64.AppImage) |
-| Linux x64 (Debian-based) | [DEB](https://github.com/rafa57600/anthracode-releases/releases/download/v2.5.1-anthra353/anthracode-desktop-linux-amd64.deb) |
+| Windows x64 | [Windows installer](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra353/anthracode-desktop-win-x64.exe) |
+| Linux x64 | [AppImage](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra353/anthracode-desktop-linux-x86_64.AppImage) |
+| Linux x64 (Debian-based) | [DEB](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra353/anthracode-desktop-linux-amd64.deb) |
 
-[SHA256SUMS](https://github.com/rafa57600/anthracode-releases/releases/download/v2.5.1-anthra353/SHA256SUMS) · [Desktop installation](docs/desktop.md)
+[SHA256SUMS](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra353/SHA256SUMS) · [Desktop installation](docs/desktop.md)
 
 Installers are unsigned; Windows may warn about an unknown publisher. Automatic updates are disabled.
 
