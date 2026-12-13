@@ -15,7 +15,7 @@ on:
       soak_hours:
         description: "Minimum hours on npm"
         required: true
-        default: "24"
+        default: "48"
         type: string
 
 permissions:
