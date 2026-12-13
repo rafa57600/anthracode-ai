@@ -1,11 +1,11 @@
 # Desktop
 
-Download [Public Beta](https://github.com/rafa57600/anthracode-releases/releases/tag/v2.5.1-anthra353).
+Download [Public Beta](https://github.com/rafa57600/anthracode-ai/releases/tag/v2.5.1-anthra353).
 
-- [Windows x64 NSIS](https://github.com/rafa57600/anthracode-releases/releases/download/v2.5.1-anthra353/anthracode-desktop-win-x64.exe)
-- [Linux x64 AppImage](https://github.com/rafa57600/anthracode-releases/releases/download/v2.5.1-anthra353/anthracode-desktop-linux-x86_64.AppImage)
-- [Linux x64 DEB](https://github.com/rafa57600/anthracode-releases/releases/download/v2.5.1-anthra353/anthracode-desktop-linux-amd64.deb)
-- [SHA256SUMS](https://github.com/rafa57600/anthracode-releases/releases/download/v2.5.1-anthra353/SHA256SUMS)
+- [Windows x64 NSIS](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra353/anthracode-desktop-win-x64.exe)
+- [Linux x64 AppImage](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra353/anthracode-desktop-linux-x86_64.AppImage)
+- [Linux x64 DEB](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra353/anthracode-desktop-linux-amd64.deb)
+- [SHA256SUMS](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra353/SHA256SUMS)
 
 ## Verify
 
