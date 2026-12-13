@@ -1,0 +1,72 @@
+# Publishes already built and verified Beta files. Nothing is built here.
+name: Publish Beta
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version, e.g. 2.5.1-anthra353"
+        required: true
+        type: string
+      sums_sha256:
+        description: "SHA-256 of the SHA256SUMS file of the accepted build"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: anthracode-npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: release
+    env:
+      VERSION: ${{ inputs.version }}
+      SUMS_SHA256: ${{ inputs.sums_sha256 }}
+      GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+      RELEASES: rafa57600/anthracode-releases
+      NPM_CONFIG_PROVENANCE: "false"
+    steps:
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - run: npm install -g npm@11.21.0
+
+      - name: Download and verify the accepted files
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+-anthra[0-9]+$ ]]
+          gh release download "v$VERSION" -R "$RELEASES" -D files
+          cd files
+          echo "$SUMS_SHA256  SHA256SUMS" | sha256sum -c -
+          sha256sum -c SHA256SUMS
+          # every downloaded file must be listed
+          test "$(ls | grep -vx SHA256SUMS | wc -l)" -eq "$(wc -l < SHA256SUMS)"
+
+      - name: Publish platform packages, then the meta package
+        run: |
+          set -euo pipefail
+          cd files
+          for suffix in -windows-x64 -windows-x64-baseline -linux-x64 -linux-x64-baseline -linux-x64-musl -linux-x64-baseline-musl ""; do
+            name="@anthracode/cli$suffix"
+            file="anthracode-cli$suffix-$VERSION.tgz"
+            test -f "$file"
+            local_integrity="sha512-$(openssl dgst -sha512 -binary "$file" | base64 -w0)"
+            if remote="$(npm view "$name@$VERSION" dist.integrity 2>err.log)" && [ -n "$remote" ]; then
+              test "$remote" = "$local_integrity" || { echo "::error::$name@$VERSION exists with different bytes"; exit 1; }
+              echo "already published: $name@$VERSION"
+              continue
+            fi
+            grep -q E404 err.log || { cat err.log; exit 1; }
+            npm publish "./$file" --access=public --tag=beta
+          done
+          rm -f err.log
+
+      - name: Publish the Beta pre-release
+        run: gh release edit "v$VERSION" -R "$RELEASES" --draft=false --prerelease
