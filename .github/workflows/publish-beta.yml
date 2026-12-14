@@ -1,18 +1,30 @@
-# Publishes already built and verified Beta files. Nothing is built here.
-# Input: a DRAFT release v<version> on anthracode-releases whose assets are the 7 npm .tgz packages,
-# the Desktop installers, and SHA256SUMS listing every other asset. A release without them is refused.
+# Publishes or promotes already built and verified files. Nothing is built here.
+# One file for both on purpose: the npm trusted publisher of each package names this file.
+# publish: a DRAFT release v<version> on anthracode-releases with the 7 npm .tgz packages,
+#          the Desktop installers and SHA256SUMS listing every other asset.
+# promote: a published Beta, after the soak; moves npm `latest` and the Desktop updater to it.
 name: Publish Beta
 
 on:
   workflow_dispatch:
     inputs:
+      action:
+        description: "publish a Beta, or promote a published Beta to Stable"
+        required: true
+        default: publish
+        type: choice
+        options: [publish, promote]
       version:
-        description: "Version, e.g. 2.5.1-anthra353"
+        description: "Version, e.g. 2.5.1-anthra354"
         required: true
         type: string
       sums_sha256:
         description: "SHA-256 of the SHA256SUMS file of the accepted build"
         required: true
+        type: string
+      soak_hours:
+        description: "promote only: minimum hours on npm"
+        default: "48"
         type: string
 
 permissions:
@@ -25,6 +37,7 @@ concurrency:
 
 jobs:
   publish:
+    if: inputs.action == 'publish'
     runs-on: ubuntu-latest
     environment: release
     env:
@@ -49,8 +62,42 @@ jobs:
           cd files
           echo "$SUMS_SHA256  SHA256SUMS" | sha256sum -c -
           sha256sum -c SHA256SUMS
-          # every downloaded file must be listed
-          test "$(ls | grep -vx SHA256SUMS | wc -l)" -eq "$(wc -l < SHA256SUMS)"
+          # every downloaded file must be listed; beta.yml may be unlisted because this run signs it
+          for f in *; do
+            [ "$f" = SHA256SUMS ] || [ "$f" = beta.yml ] || awk '{sub(/^\*/, "", $2); print $2}' SHA256SUMS | grep -qxF "$f" \
+              || { echo "::error::unlisted file $f"; exit 1; }
+          done
+
+      # The Desktop updater trusts only this signature. Format: anthra-policy.ts canonicalPayload in the app.
+      # A listed beta.yml (signed earlier, part of the accepted sums) is kept; otherwise it is signed here.
+      - name: Sign the Desktop update metadata
+        env:
+          UPDATE_KEY: ${{ secrets.DESKTOP_UPDATE_KEY }}
+          UPDATE_PUBLIC_KEY: c6018820a8b94897d9329ca313e70e4c9da107f87f7fa212f2727f56be582f1d
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd files
+          if awk '{sub(/^\*/, "", $2); print $2}' SHA256SUMS | grep -qxF beta.yml; then echo "beta.yml is part of the accepted files"; exit 0; fi
+          cat > ../sign.cjs <<'JS'
+          const fs = require("fs"), crypto = require("crypto")
+          const version = process.env.VERSION, name = "anthracode-desktop-win-x64.exe"
+          const key = crypto.createPrivateKey(process.env.UPDATE_KEY)
+          const publicKey = crypto.createPublicKey(key)
+          if (publicKey.export({ format: "der", type: "spki" }).subarray(-32).toString("hex") !== process.env.UPDATE_PUBLIC_KEY)
+            throw new Error("the key does not match the public key the app trusts")
+          const bytes = fs.readFileSync(name)
+          const sha512 = crypto.createHash("sha512").update(bytes).digest("base64")
+          const payload = Buffer.from(JSON.stringify(["anthracode-desktop-update/1", 1, "anthracode", "beta",
+            "rafa57600/anthracode-releases", "v" + version, version, "win32", "x64", [name, bytes.length, sha512], name, sha512, null, null]))
+          const signature = crypto.sign(null, payload, key)
+          if (!crypto.verify(null, payload, publicKey, signature)) throw new Error("signature does not verify")
+          fs.writeFileSync("beta.yml", ["version: " + version, "files:", "  - url: " + name, "    sha512: " + sha512,
+            "    size: " + bytes.length, "path: " + name, "sha512: " + sha512, "releaseDate: '" + new Date().toISOString() + "'",
+            "anthraSchema: 1", "anthraSignature: " + signature.toString("base64"), ""].join("\n"))
+          JS
+          node ../sign.cjs
+          gh release upload "v$VERSION" beta.yml -R "$RELEASES" --clobber
 
       - name: Check all seven packages before publishing any
         run: |
@@ -89,7 +136,7 @@ jobs:
           for suffix in -windows-x64 -windows-x64-baseline -linux-x64 -linux-x64-baseline -linux-x64-musl -linux-x64-baseline-musl ""; do
             name="@anthracode/cli$suffix"
             want="sha512-$(openssl dgst -sha512 -binary "anthracode-cli$suffix-$VERSION.tgz" | base64 -w0)"
-            for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            for attempt in $(seq 90); do  # npm can take many minutes to show large packages
               integrity="$(npm view "$name@$VERSION" dist.integrity --prefer-online 2>/dev/null || true)"
               beta="$(npm view "$name" dist-tags.beta --prefer-online 2>/dev/null || true)"
               [ "$integrity" = "$want" ] && [ "$beta" = "$VERSION" ] && break
@@ -103,3 +150,73 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
         run: gh release edit "v$VERSION" -R "$RELEASES" --draft=false --prerelease
+
+  promote:
+    if: inputs.action == 'promote'
+    permissions:
+      contents: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment: release
+    env:
+      VERSION: ${{ inputs.version }}
+      SUMS_SHA256: ${{ inputs.sums_sha256 }}
+      SOAK_HOURS: ${{ inputs.soak_hours }}
+    steps:
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - run: npm install -g npm@11.21.0
+
+      - name: Download and verify the Beta release
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+-anthra[0-9]+$ ]]
+          test "$(gh release view "v$VERSION" -R rafa57600/anthracode-releases --json isDraft --jq .isDraft)" = false
+          gh release download "v$VERSION" -R rafa57600/anthracode-releases -D files
+          cd files
+          echo "$SUMS_SHA256  SHA256SUMS" | sha256sum -c -
+          sha256sum -c SHA256SUMS
+
+      - name: Check the registry and the soak window
+        run: |
+          set -euo pipefail
+          for suffix in -windows-x64 -windows-x64-baseline -linux-x64 -linux-x64-baseline -linux-x64-musl -linux-x64-baseline-musl ""; do
+            file="files/anthracode-cli$suffix-$VERSION.tgz"
+            test "$(npm view "@anthracode/cli$suffix@$VERSION" dist.integrity)" = "sha512-$(openssl dgst -sha512 -binary "$file" | base64 -w0)"
+          done
+          published="$(npm view @anthracode/cli time --json | jq -r --arg v "$VERSION" '.[$v]')"
+          age=$(( ($(date -u +%s) - $(date -u -d "$published" +%s)) / 3600 ))
+          test "$age" -ge "$SOAK_HOURS" || { echo "::error::$VERSION is ${age}h old, needs ${SOAK_HOURS}h"; exit 1; }
+
+      - name: Move latest (platforms first, meta last) and confirm
+        run: |
+          set -euo pipefail
+          names=(-windows-x64 -windows-x64-baseline -linux-x64 -linux-x64-baseline -linux-x64-musl -linux-x64-baseline-musl "")
+          for suffix in "${names[@]}"; do npm dist-tag add "@anthracode/cli$suffix@$VERSION" latest; done
+          for suffix in "${names[@]}"; do
+            for attempt in $(seq 90); do
+              tag="$(npm view "@anthracode/cli$suffix" dist-tags.latest --prefer-online)"
+              [ "$tag" = "$VERSION" ] && break
+              sleep 10
+            done
+            test "$tag" = "$VERSION" || { echo "::error::@anthracode/cli$suffix latest=$tag"; exit 1; }
+          done
+
+      # The Desktop updater reads the latest non-prerelease release of anthracode-releases, so this is what updates Stable users.
+      - name: Offer the release to the Desktop updater
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: gh release edit "v$VERSION" -R rafa57600/anthracode-releases --prerelease=false --latest
+
+      - name: Publish the Stable release from the same files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "v$VERSION" files/* -R "$GITHUB_REPOSITORY" --draft --title "AnthraCode $VERSION" \
+            --notes "Stable release of $VERSION. Same files as the Beta. Unsigned: Windows SmartScreen may warn."
+          gh release edit "v$VERSION" -R "$GITHUB_REPOSITORY" --draft=false --latest
