@@ -188,6 +188,10 @@ jobs:
             file="files/anthracode-cli$suffix-$VERSION.tgz"
             test "$(npm view "@anthracode/cli$suffix@$VERSION" dist.integrity)" = "sha512-$(openssl dgst -sha512 -binary "$file" | base64 -w0)"
           done
+          for suffix in -windows-x64 -windows-x64-baseline -linux-x64 -linux-x64-baseline -linux-x64-musl -linux-x64-baseline-musl ""; do
+            url="$(npm view "@anthracode/cli$suffix@$VERSION" dist.tarball)"
+            curl -fsSL --retry 5 "$url" | cmp - "files/anthracode-cli$suffix-$VERSION.tgz" || { echo "::error::cannot download the accepted bytes of @anthracode/cli$suffix"; exit 1; }
+          done
           published="$(npm view @anthracode/cli time --json | jq -r --arg v "$VERSION" '.[$v]')"
           age=$(( ($(date -u +%s) - $(date -u -d "$published" +%s)) / 3600 ))
           test "$age" -ge "$SOAK_HOURS" || { echo "::error::$VERSION is ${age}h old, needs ${SOAK_HOURS}h"; exit 1; }
@@ -217,6 +221,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh release create "v$VERSION" files/* -R "$GITHUB_REPOSITORY" --draft --title "AnthraCode $VERSION" \
-            --notes "Stable release of $VERSION. Same files as the Beta. Unsigned: Windows SmartScreen may warn."
-          gh release edit "v$VERSION" -R "$GITHUB_REPOSITORY" --draft=false --latest
+          tag="v$VERSION"
+          if gh release view "$tag" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | .name + " " + .digest' > have 2> err; then
+            # The Beta step already published the download files here, with its own shorter SHA256SUMS: check, do not replace.
+            grep -q "^anthracode-desktop-win-x64.exe " have || { echo "::error::$tag exists without the Windows installer"; exit 1; }
+            while read -r name digest; do
+              [ "$name" = SHA256SUMS ] && continue
+              test -f "files/$name" && test "$digest" = "sha256:$(sha256sum "files/$name" | cut -d" " -f1)" \
+                || { echo "::error::$name on $GITHUB_REPOSITORY is not the accepted file"; exit 1; }
+            done < have
+          else
+            grep -q "release not found" err || { cat err; exit 1; }
+            gh release create "$tag" files/* -R "$GITHUB_REPOSITORY" --draft --title "AnthraCode $VERSION" \
+              --notes "Stable release of $VERSION. Same files as the Beta. Unsigned: Windows SmartScreen may warn."
+          fi
+          gh release edit "$tag" -R "$GITHUB_REPOSITORY" --draft=false --prerelease=false --latest
