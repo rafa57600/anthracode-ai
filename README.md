@@ -70,7 +70,7 @@ V1 remains available separately as [anthracode-ai](https://www.npmjs.com/package
 
 ## License, privacy and feedback
 
-V2 is distributed as binaries; its source is private. OpenCode's original MIT license is preserved; AnthraCode-owned V2 additions have separate executable-use terms. See [V2 licensing](docs/licensing.md) and [permissions and safety](docs/permissions.md). Existing root legal/privacy/terms documents were written for the earlier V1 distribution; they are not a complete V2 policy or network audit.
+V2 is distributed as binaries; its source is private. OpenCode's original MIT license is preserved; AnthraCode-owned V2 additions have separate executable-use terms. See [V2 licensing](docs/licensing.md) and [permissions and safety](docs/permissions.md). See the [V2 privacy policy](PRIVACY.md). The other root legal and terms documents were written for the earlier V1 distribution.
 
 For ordinary bugs use [GitHub Issues](https://github.com/rafa57600/anthracode-ai/issues). Report security issues privately to security@anthracode.com. Do not post credentials, private code or transcripts.
 
