@@ -1,24 +1,26 @@
+<p align="center"><img src="assets/anthracode-icon.png" alt="AnthraCode" width="128"></p>
+
 # AnthraCode V2
 
 **A local-first AI coding agent for Desktop, Terminal and Web.**
 
-[Public Beta 2.5.1-anthra353](https://github.com/rafa57600/anthracode-ai/releases/tag/v2.5.1-anthra353) · [npm](https://www.npmjs.com/package/@anthracode/cli) · [Report an issue](https://github.com/rafa57600/anthracode-ai/issues)
+[Public Beta 2.5.1-anthra354](https://github.com/rafa57600/anthracode-ai/releases/tag/v2.5.1-anthra354) · [npm](https://www.npmjs.com/package/@anthracode/cli) · [Report an issue](https://github.com/rafa57600/anthracode-ai/issues)
 
 AnthraCode V2 is based on [OpenCode](https://github.com/anomalyco/opencode). It brings AI-assisted coding, project sessions, tools, permission controls and project Memory to Desktop, Terminal and the embedded Web UI.
 
-V2 Public Beta 2.5.1-anthra353. **Windows x64 and Linux x64.** This is a prerelease, not a Stable release.
+Available for **Windows x64 and Linux x64**. This is a beta prerelease.
 
 ## Download Desktop
 
 | Platform | Download |
 | --- | --- |
-| Windows x64 | [Windows installer](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra353/anthracode-desktop-win-x64.exe) |
-| Linux x64 | [AppImage](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra353/anthracode-desktop-linux-x86_64.AppImage) |
-| Linux x64 (Debian-based) | [DEB](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra353/anthracode-desktop-linux-amd64.deb) |
+| Windows x64 | [Windows installer](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra354/anthracode-desktop-win-x64.exe) |
+| Linux x64 | [AppImage](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra354/anthracode-desktop-linux-x86_64.AppImage) |
+| Linux x64 (Debian-based) | [DEB](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra354/anthracode-desktop-linux-amd64.deb) |
 
-[SHA256SUMS](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra353/SHA256SUMS) · [Desktop installation](docs/desktop.md)
+[SHA256SUMS](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra354/SHA256SUMS) · [Desktop installation](docs/desktop.md)
 
-Installers are unsigned; Windows may warn about an unknown publisher. Automatic updates are disabled.
+Installers are not code-signed yet, so Windows may show a warning. The Windows app updates automatically; if you have 2.5.1-anthra353 or earlier, install this version once by hand.
 
 ## Install the CLI
 
@@ -27,8 +29,6 @@ npm install -g @anthracode/cli@beta --include=optional
 anthracode --version
 anthracode
 ```
-
-The expected version for this release is `2.5.1-anthra353`. Optional dependencies select the platform binary.
 
 If the Windows CLI reports OpenTUI DLL error 126 at startup, see the [temporary-directory workaround](docs/troubleshooting.md#windows-opentui-dll-error-126). Reinstalling V1 or V2 is not required for this workaround.
 
@@ -42,7 +42,7 @@ npm install -g @anthracode/cli@beta --include=optional
 anthracode --version
 ```
 
-Check that the command reports the intended V2 version before starting work. V2 has a separate profile and does not automatically import V1 sessions, credentials or Memory. Desktop installation alone does not guarantee replacement of the global CLI. See [migration, PATH checks and rollback](docs/migration-v1-to-v2.md). Upgrade, rollback and V1 data preservation were tested for global npm installs on Windows x64 (V1 `1.18.31-anthra349` to V2 `2.3.2-anthra352`). Linux, WSL, macOS and other package managers are not yet tested.
+V2 uses a separate profile and does not import V1 sessions, credentials or Memory. See the [migration guide](docs/migration-v1-to-v2.md).
 
 ## Get started
 
@@ -70,7 +70,7 @@ V1 remains available separately as [anthracode-ai](https://www.npmjs.com/package
 
 ## License, privacy and feedback
 
-V2 is distributed as binaries; its source is private. OpenCode's original MIT license is preserved; AnthraCode-owned V2 additions have separate executable-use terms. See [V2 licensing](docs/licensing.md) and [permissions and safety](docs/permissions.md). See the [V2 privacy policy](PRIVACY.md). The other root legal and terms documents were written for the earlier V1 distribution.
+V2 is distributed as binaries; its source is private. OpenCode's original MIT license is preserved; AnthraCode-owned V2 additions have separate executable-use terms. See [V2 licensing](docs/licensing.md) and [permissions and safety](docs/permissions.md). See the [V2 privacy policy](PRIVACY.md).
 
 For ordinary bugs use [GitHub Issues](https://github.com/rafa57600/anthracode-ai/issues). Report security issues privately to security@anthracode.com. Do not post credentials, private code or transcripts.
 
