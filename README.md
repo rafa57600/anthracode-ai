@@ -4,7 +4,7 @@
 
 **A local-first AI coding agent for Desktop, Terminal and Web.**
 
-[Public Beta 2.5.1-anthra354](https://github.com/rafa57600/anthracode-ai/releases/tag/v2.5.1-anthra354) · [npm](https://www.npmjs.com/package/@anthracode/cli) · [Report an issue](https://github.com/rafa57600/anthracode-ai/issues)
+[Public Beta 2.5.1-anthra355](https://github.com/rafa57600/anthracode-ai/releases/tag/v2.5.1-anthra355) · [npm](https://www.npmjs.com/package/@anthracode/cli) · [Report an issue](https://github.com/rafa57600/anthracode-ai/issues)
 
 AnthraCode V2 is based on [OpenCode](https://github.com/anomalyco/opencode). It brings AI-assisted coding, project sessions, tools, permission controls and project Memory to Desktop, Terminal and the embedded Web UI.
 
@@ -14,11 +14,11 @@ Available for **Windows x64 and Linux x64**. This is a beta prerelease.
 
 | Platform | Download |
 | --- | --- |
-| Windows x64 | [Windows installer](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra354/anthracode-desktop-win-x64.exe) |
-| Linux x64 | [AppImage](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra354/anthracode-desktop-linux-x86_64.AppImage) |
-| Linux x64 (Debian-based) | [DEB](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra354/anthracode-desktop-linux-amd64.deb) |
+| Windows x64 | [Windows installer](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra355/anthracode-desktop-win-x64.exe) |
+| Linux x64 | [AppImage](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra355/anthracode-desktop-linux-x86_64.AppImage) |
+| Linux x64 (Debian-based) | [DEB](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra355/anthracode-desktop-linux-amd64.deb) |
 
-[SHA256SUMS](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra354/SHA256SUMS) · [Desktop installation](docs/desktop.md)
+[SHA256SUMS](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra355/SHA256SUMS) · [Desktop installation](docs/desktop.md)
 
 Installers are not code-signed yet, so Windows may show a warning. The Windows app updates automatically; if you have 2.5.1-anthra353 or earlier, install this version once by hand.
 
