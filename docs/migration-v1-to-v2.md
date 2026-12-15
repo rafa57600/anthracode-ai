@@ -32,11 +32,11 @@ Use the npm installation/prefix that owns V1. Run each command separately and st
 
 ```bash
 npm uninstall -g anthracode-ai
-npm install -g @anthracode/cli@beta --include=optional
+npm install -g @anthracode/cli --include=optional
 anthracode --version
 ```
 
-For this Public Beta expect `2.3.2-anthra352`. Future Beta tags may point to a later version.
+Expect `2.5.1-anthra356`. Use `@anthracode/cli@beta` instead for the Beta.
 
 Installing V2 alone does not guarantee replacement of V1's command. Avoid `--force` and do not manually delete npm shims. If the command still opens V1, open a fresh terminal (or use `hash -r` in Bash), inspect the command paths again and resolve the remaining conflict with its owning package manager.
 
