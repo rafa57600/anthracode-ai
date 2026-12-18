@@ -28,7 +28,7 @@ Stop if the checksum differs. Matching bytes do not establish a code-signing ide
 
 ## Install
 
-Windows: open the verified NSIS installer and follow its prompts. Linux AppImage: run `chmod +x anthracode-desktop-linux-x86_64.AppImage`, then launch it from its containing directory. DEB: use your distribution's normal DEB package installer (package `anthracode-beta`).
+Windows: open the verified NSIS installer and follow its prompts. Linux AppImage: run `chmod +x anthracode-desktop-linux-x86_64.AppImage`, then launch it from its containing directory. DEB: use your distribution's normal DEB package installer (package `anthracode`).
 
 The app is AnthraCode. Installers are unsigned; do not disable OS security protections. Open a project, connect a provider and review permissions. Desktop bundles its own CLI and manages its server. A global npm CLI is a separate installation.
 
