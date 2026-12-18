@@ -1,5 +1,16 @@
 # AnthraCode V2 changelog
 
+## 2.5.1-anthra359 - December 18, 2026 (Stable)
+
+[Downloads](https://github.com/rafa57600/anthracode-ai/releases/tag/v2.5.1-anthra359)
+
+Includes the changes from the 2.5.1-anthra357 Beta below.
+
+- **Session search**: the agent can search past sessions of the current project. Passwords and keys are hidden from the results.
+- **Memory tab**: tags now match the ones session search uses.
+- Fixed: a folder inside a Git repository at your home folder now opens as its own project.
+- Fixed an extra console window opening on Windows when the background server restarted.
+
 ## 2.5.1-anthra357 - December 15, 2026 (Beta)
 
 [Downloads](https://github.com/rafa57600/anthracode-releases/releases/tag/v2.5.1-anthra357)
@@ -10,7 +21,7 @@
 - **Delete one version** of a saved memory.
 - Fixed the todo list pill not showing.
 
-## 2.5.1-anthra356 - December 15, 2026 (Stable)
+## 2.5.1-anthra356 - December 15, 2026
 
 [Downloads](https://github.com/rafa57600/anthracode-ai/releases/tag/v2.5.1-anthra356)
 

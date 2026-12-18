@@ -1,11 +1,11 @@
 # Desktop
 
-Download [Stable 2.5.1-anthra356](https://github.com/rafa57600/anthracode-ai/releases/tag/v2.5.1-anthra356).
+Download [Stable 2.5.1-anthra359](https://github.com/rafa57600/anthracode-ai/releases/tag/v2.5.1-anthra359).
 
-- [Windows x64 NSIS](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra356/anthracode-desktop-win-x64.exe)
-- [Linux x64 AppImage](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra356/anthracode-desktop-linux-x86_64.AppImage)
-- [Linux x64 DEB](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra356/anthracode-desktop-linux-amd64.deb)
-- [SHA256SUMS](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra356/SHA256SUMS)
+- [Windows x64 NSIS](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra359/anthracode-desktop-win-x64.exe)
+- [Linux x64 AppImage](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra359/anthracode-desktop-linux-x86_64.AppImage)
+- [Linux x64 DEB](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra359/anthracode-desktop-linux-amd64.deb)
+- [SHA256SUMS](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra359/SHA256SUMS)
 
 ## Verify
 
@@ -32,4 +32,4 @@ Windows: open the verified NSIS installer and follow its prompts. Linux AppImage
 
 The app is AnthraCode. Installers are unsigned; do not disable OS security protections. Open a project, connect a provider and review permissions. Desktop bundles its own CLI and manages its server. A global npm CLI is a separate installation.
 
-The Windows app updates automatically. Linux installers are updated by hand: download a newer release and verify it again. Back up important data first. The newer [Beta 2.5.1-anthra357](https://github.com/rafa57600/anthracode-releases/releases/tag/v2.5.1-anthra357) installers are on its release page.
+The Windows app updates automatically. Linux installers are updated by hand: download a newer release and verify it again. Back up important data first.

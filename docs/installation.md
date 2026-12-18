@@ -1,6 +1,6 @@
 # Install AnthraCode V2
 
-Stable: [2.5.1-anthra356](https://github.com/rafa57600/anthracode-ai/releases/tag/v2.5.1-anthra356). Beta: [2.5.1-anthra357](https://github.com/rafa57600/anthracode-releases/releases/tag/v2.5.1-anthra357). Windows x64 and Linux x64 only.
+Stable: [2.5.1-anthra359](https://github.com/rafa57600/anthracode-ai/releases/tag/v2.5.1-anthra359). Windows x64 and Linux x64 only.
 
 ## CLI / TUI / Web UI
 
@@ -11,7 +11,7 @@ npm install -g @anthracode/cli --include=optional
 anthracode --version
 ```
 
-For the Stable release, expect `2.5.1-anthra356`. Use `@anthracode/cli@beta` for the Beta. Run `anthracode` in a project directory. npm selects a platform-specific optional package; do not omit optional dependencies.
+For the Stable release, expect `2.5.1-anthra359`. Use `@anthracode/cli@beta` for future Betas. Run `anthracode` in a project directory. npm selects a platform-specific optional package; do not omit optional dependencies.
 
 Published targets: Windows x64 and baseline; Linux x64, baseline, musl and baseline-musl. Availability is not proof of compatibility with every host.
 

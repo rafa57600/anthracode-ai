@@ -36,7 +36,7 @@ npm install -g @anthracode/cli --include=optional
 anthracode --version
 ```
 
-Expect `2.5.1-anthra356`. Use `@anthracode/cli@beta` instead for the Beta.
+Expect `2.5.1-anthra359`. Use `@anthracode/cli@beta` instead for future Betas.
 
 Installing V2 alone does not guarantee replacement of V1's command. Avoid `--force` and do not manually delete npm shims. If the command still opens V1, open a fresh terminal (or use `hash -r` in Bash), inspect the command paths again and resolve the remaining conflict with its owning package manager.
 

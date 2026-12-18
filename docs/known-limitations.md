@@ -1,6 +1,6 @@
 # Public Beta scope
 
-Stable [2.5.1-anthra356](https://github.com/rafa57600/anthracode-ai/releases/tag/v2.5.1-anthra356) and Beta [2.5.1-anthra357](https://github.com/rafa57600/anthracode-releases/releases/tag/v2.5.1-anthra357), December 15, 2026.
+Stable [2.5.1-anthra359](https://github.com/rafa57600/anthracode-ai/releases/tag/v2.5.1-anthra359), December 18, 2026. The Linux Desktop app is tested under WSL (WSLg) only, not on other Linux desktops.
 
 - CLI: Windows x64 and baseline; Linux x64, baseline, musl and baseline-musl packages. Package availability does not prove every host is compatible. Do not infer native Linux Desktop, musl or non-AVX2 coverage solely from publication.
 - Desktop: Windows x64 NSIS, Linux x64 AppImage and DEB. Installers are unsigned.
