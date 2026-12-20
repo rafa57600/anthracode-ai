@@ -1,5 +1,17 @@
 # AnthraCode V2 changelog
 
+## 2.6.4-anthra361 - December 20, 2026 (Stable)
+
+[Downloads](https://github.com/rafa57600/anthracode-ai/releases/tag/v2.6.4-anthra361)
+
+Based on OpenCode 2.6.4.
+
+- **Memory saves more reliably**: a statement was silently dropped when the project already held a memory saved without a subject, or when the subject was in Arabic. Both are fixed.
+- **A failed save is retried** from another session of the same project, so a correction is no longer lost when the session ends.
+- **Older statements are archived** in the background when a newer one replaces them. Archived memories can be restored in the Memory tab.
+- A project's memory block keeps the best match even when the model re-check finds none.
+- Known limit: in a very large project, a question in another language than the saved statement may not bring that memory into the automatic block. The agent can still find it with memory search.
+
 ## 2.5.1-anthra359 - December 18, 2026 (Stable)
 
 [Downloads](https://github.com/rafa57600/anthracode-ai/releases/tag/v2.5.1-anthra359)
