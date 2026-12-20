@@ -4,21 +4,21 @@
 
 **A local-first AI coding agent for Desktop, Terminal and Web.**
 
-[Stable 2.5.1-anthra359](https://github.com/rafa57600/anthracode-ai/releases/tag/v2.5.1-anthra359) · [npm](https://www.npmjs.com/package/@anthracode/cli) · [Report an issue](https://github.com/rafa57600/anthracode-ai/issues)
+[Stable 2.6.4-anthra361](https://github.com/rafa57600/anthracode-ai/releases/tag/v2.6.4-anthra361) · [npm](https://www.npmjs.com/package/@anthracode/cli) · [Report an issue](https://github.com/rafa57600/anthracode-ai/issues)
 
 AnthraCode V2 is based on [OpenCode](https://github.com/anomalyco/opencode). It brings AI-assisted coding, project sessions, tools, permission controls and project Memory to Desktop, Terminal and the embedded Web UI.
 
-Available for **Windows x64 and Linux x64**. The Stable release is 2.5.1-anthra359.
+Available for **Windows x64 and Linux x64**. The Stable release is 2.6.4-anthra361.
 
 ## Download Desktop
 
 | Platform | Download |
 | --- | --- |
-| Windows x64 | [Windows installer](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra359/anthracode-desktop-win-x64.exe) |
-| Linux x64 | [AppImage](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra359/anthracode-desktop-linux-x86_64.AppImage) |
-| Linux x64 (Debian-based) | [DEB](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra359/anthracode-desktop-linux-amd64.deb) |
+| Windows x64 | [Windows installer](https://github.com/rafa57600/anthracode-ai/releases/download/v2.6.4-anthra361/anthracode-desktop-win-x64.exe) |
+| Linux x64 | [AppImage](https://github.com/rafa57600/anthracode-ai/releases/download/v2.6.4-anthra361/anthracode-desktop-linux-x86_64.AppImage) |
+| Linux x64 (Debian-based) | [DEB](https://github.com/rafa57600/anthracode-ai/releases/download/v2.6.4-anthra361/anthracode-desktop-linux-amd64.deb) |
 
-[SHA256SUMS](https://github.com/rafa57600/anthracode-ai/releases/download/v2.5.1-anthra359/SHA256SUMS) · [Desktop installation](docs/desktop.md)
+[SHA256SUMS](https://github.com/rafa57600/anthracode-ai/releases/download/v2.6.4-anthra361/SHA256SUMS) · [Desktop installation](docs/desktop.md)
 
 Installers are not code-signed yet, so Windows may show a warning. The Windows app updates automatically; if you have 2.5.1-anthra353 or earlier, install this version once by hand.
 
