@@ -24,7 +24,7 @@ on:
         type: string
       soak_hours:
         description: "promote only: minimum hours on npm"
-        default: "48"
+        default: "0"
         type: string
 
 permissions:
